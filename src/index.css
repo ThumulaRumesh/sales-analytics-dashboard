@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-immersive-bg: #05070A;
+  --color-immersive-surface: rgba(255, 255, 255, 0.03);
+  --color-immersive-border: rgba(255, 255, 255, 0.08);
+  --color-immersive-accent: #3B82F6;
+  --color-immersive-accent-glow: rgba(59, 130, 246, 0.3);
+  --color-immersive-text-dim: #94A3B8;
+
+  --shadow-accent-glow: 0 0 15px rgba(59, 130, 246, 0.3);
+  --shadow-accent-glow-strong: 0 0 25px rgba(59, 130, 246, 0.45);
+}
+
+@layer base {
+  body {
+    background-color: #05070A;
+    color: #FFFFFF;
+    font-family: "Inter", sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* Custom high-performance scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.01);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(59, 130, 246, 0.4);
+  }
+}
+
+/* Glassmorphic custom panels for the immersive aesthetic */
+.immersive-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  border-radius: 16px;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.immersive-card:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.immersive-glow-active {
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.2);
+  border-color: rgba(59, 130, 246, 0.45) !important;
+}
+
+/* Base custom slider styling */
+input[type="range"]::-webkit-slider-thumb {
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  background: #3B82F6;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.6);
+  transition: transform 0.1s;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
